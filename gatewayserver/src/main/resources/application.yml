@@ -10,15 +10,15 @@ spring:
     discovery:
       enabled: true
     gateway:
-      routes:
-        - id: r1
-          uri: lb://CLASSIFICATION-MICROSERVICE
-          predicates:
-            - Path=/api/classifications/**
-        - id: r2
-          uri: lb://PAYS
-          predicates:
-            - Path=/api/pays/**
+#      routes:
+#        - id: r1
+#          uri: lb://CLASSIFICATION-MICROSERVICE
+#          predicates:
+#            - Path=/api/classifications/**
+#        - id: r2
+#          uri: lb://PAYS
+#          predicates:
+#            - Path=/api/pays/**
       discovery:
         locator:
           enabled: false
@@ -40,5 +40,11 @@ management:
   endpoint:
     gateway:
       access: unrestricted
-
+resilience4j.circuitbreaker:
+  configs:
+   default:
+    slidingWindowSize: 10
+    permittedNumberOfCallsInHalfOpenState: 2
+    failureRateThreshold: 50
+    waitDurationInOpenState: 10000
 

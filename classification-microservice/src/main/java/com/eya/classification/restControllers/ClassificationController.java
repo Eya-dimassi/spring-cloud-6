@@ -15,24 +15,24 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/classifications")
 
 public class ClassificationController {
-    @Autowired
-    Configuration configuration;
+//    @Autowired
+//    Configuration configuration;
     private ClassificationService classificationService;
     public ClassificationController(ClassificationService classificationService) {
         this.classificationService = classificationService;
     }
-    @GetMapping("/author")
-    public ResponseEntity<String> retrieveAuthorInfo() {
-        return ResponseEntity.status(HttpStatus.OK)
-                .body(configuration.getName()+" "+configuration.getEmail() );
-    }
-    @Value("${build.version}")
-    private String buildVersion;
-    @GetMapping("/version")
-    public ResponseEntity<String> version()
-    {
-        return ResponseEntity.status(HttpStatus.OK).body(buildVersion);
-    }
+//    @GetMapping("/author")
+//    public ResponseEntity<String> retrieveAuthorInfo() {
+//        return ResponseEntity.status(HttpStatus.OK)
+//                .body(configuration.getName()+" "+configuration.getEmail() );
+//    }
+//    @Value("${build.version}")
+//    private String buildVersion;
+//    @GetMapping("/version")
+//    public ResponseEntity<String> version()
+//    {
+//        return ResponseEntity.status(HttpStatus.OK).body(buildVersion);
+//    }
     @GetMapping("{code}")
     public ResponseEntity<ClassificationDto> getClassificationByCode(
             @PathVariable("code") String code) {

@@ -13,7 +13,6 @@ public class ClassificationServiceImpl implements ClassificationService {
 
     @Override
     public ClassificationDto getClassificationByCode(String code) {
-
         Classification classification = classificationRepository.findByclassCode(code);
 
 

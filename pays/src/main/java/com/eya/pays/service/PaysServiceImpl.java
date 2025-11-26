@@ -26,13 +26,18 @@ public class PaysServiceImpl implements PaysService {
                 .retrieve()
                 .bodyToMono(ClassificationDto.class)
                 .block();*/
+        String dname;
+        if (classificationDto == null)
+            dname="NOT AVAILABLE";
+        else
+            dname = classificationDto.getClassName();
 
         PaysDto paysDto = new PaysDto(
                 pays.getId(),
                 pays.getNomPays(),
                 pays.getContinent(),
                 pays.getClassCode(),
-                classificationDto.getClassName()
+                dname
         );
         APIResponseDto apiResponseDto = new APIResponseDto();
         apiResponseDto.setPaysDto(paysDto);

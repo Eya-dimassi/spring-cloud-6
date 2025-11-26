@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 //@FeignClient(url = "http://localhost:8086", value = "CLASSIFICATION-MICROSERVICE")
 @FeignClient(name ="CLASSIFICATION-MICROSERVICE")
+//@FeignClient(name ="CLASSIFICATION-MICROSERVICE",fallback = ClassFallBack.class)
 public interface APIClient {
     @GetMapping("/api/classifications/{classCode}")
     ClassificationDto getClassificationByCode(@PathVariable("classCode") String classCode);
